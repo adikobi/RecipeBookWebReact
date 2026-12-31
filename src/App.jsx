@@ -675,33 +675,71 @@ export default function App() {
 
   const header = (
     <header className="hd">
-      <div className="wrap" style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 64 }}>
+      <div className="wrap" style={{ paddingTop: 8, paddingBottom: 12 }}>
         {view === 'list' ? (
           <>
-            <h1 className="serif" style={{ fontSize: 30, fontWeight: 900, margin: 0, whiteSpace: 'nowrap' }}>המתכונים <span style={{ color: 'var(--acc)' }}>שלי</span></h1>
-            <div style={{ position: 'relative', flex: 1, maxWidth: 360, marginRight: 'auto' }}>
-              <Search size={18} className="mute" style={{ position: 'absolute', right: 14, top: 14 }} />
-              <input className="fld" style={{ borderRadius: 999, padding: '10px 42px 10px 38px' }} type="search" placeholder="חיפוש מתכון" aria-label="חיפוש" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
-              {searchQuery && <button className="ico" aria-label="ניקוי חיפוש" onClick={() => setSearchQuery('')} style={{ position: 'absolute', left: 0, top: 0, width: 42, height: 44 }}><X size={16} /></button>}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: 52 }}>
+              <h1 className="serif" style={{ fontSize: 30, fontWeight: 900, margin: 0, whiteSpace: 'nowrap' }}>
+                המתכונים <span style={{ color: 'var(--acc)' }}>שלי</span>
+              </h1>
+              <button
+                className="ico"
+                onClick={() => setModal({ isOpen: true, type: 'settings', data: null })}
+                aria-label="הגדרות"
+              >
+                <Settings size={22} />
+              </button>
             </div>
-            <button className="ico" onClick={() => setModal({ isOpen: true, type: 'settings', data: null })} aria-label="הגדרות"><Settings size={22} /></button>
+            <div style={{ position: 'relative', width: '100%', marginTop: 8 }}>
+              <Search
+                size={18}
+                className="mute"
+                style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
+              />
+              <input
+                className="fld"
+                style={{ borderRadius: 999, padding: '10px 42px 10px 42px', width: '100%' }}
+                type="search"
+                placeholder="חיפוש מתכון"
+                aria-label="חיפוש"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              {searchQuery && (
+                <button
+                  className="ico"
+                  aria-label="ניקוי חיפוש"
+                  onClick={() => setSearchQuery('')}
+                  style={{ position: 'absolute', left: 2, top: '50%', transform: 'translateY(-50%)', width: 40, height: 40 }}
+                >
+                  <X size={16} />
+                </button>
+              )}
+            </div>
           </>
         ) : (
-          <>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 52 }}>
             <button className="ico" onClick={goBack} aria-label="חזרה"><ArrowRight size={24} /></button>
-            <h1 className="serif" style={{ fontSize: 22, fontWeight: 700, margin: 0, flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{view === 'create' ? 'מתכון חדש' : view === 'edit' ? 'עריכת מתכון' : ''}</h1>
-            {view === 'view' && <>
-              <span style={{ flex: 1 }} />
-              <button className="ico" onClick={() => startEdit(liveActive)} aria-label="עריכה"><Edit2 size={20} /></button>
-              <button className="ico" onClick={() => setModal({ isOpen: true, type: 'delete', data: liveActive.id })} aria-label="מחיקה"><Trash2 size={20} /></button>
-            </>}
-          </>
+            <h1 className="serif" style={{ fontSize: 22, fontWeight: 700, margin: 0, flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {view === 'create' ? 'מתכון חדש' : view === 'edit' ? 'עריכת מתכון' : ''}
+            </h1>
+            {view === 'view' && (
+              <>
+                <span style={{ flex: 1 }} />
+                <button className="ico" onClick={() => startEdit(liveActive)} aria-label="עריכה"><Edit2 size={20} /></button>
+                <button className="ico" onClick={() => setModal({ isOpen: true, type: 'delete', data: liveActive.id })} aria-label="מחיקה"><Trash2 size={20} /></button>
+              </>
+            )}
+          </div>
         )}
       </div>
-      {!online && <div style={{ background: 'var(--s2)', fontSize: 13, padding: '6px 16px', display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center' }}><WifiOff size={14} /> אין חיבור לאינטרנט – שינויים יסונכרנו כשהחיבור יחזור</div>}
+      {!online && (
+        <div style={{ background: 'var(--s2)', fontSize: 13, padding: '6px 16px', display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center' }}>
+          <WifiOff size={14} /> אין חיבור לאינטרנט – שינויים יסונכרנו כשהחיבור יחזור
+        </div>
+      )}
     </header>
   );
-
   if (showSplash) return <><GlobalStyles /><Splash onFinish={() => setShowSplash(false)} /></>;
   if (!isAuthenticated) return <div className="app" dir="rtl"><GlobalStyles /><LoginScreen onLogin={handleLogin} /><Toast toast={toast} onClose={closeToast} /></div>;
 
