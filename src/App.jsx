@@ -3,6 +3,7 @@ import { Plus, Search, ArrowRight, ArrowUp, ArrowDown, Edit2, Trash2, Save, X, C
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, setDoc, getDoc, onSnapshot, query, writeBatch } from 'firebase/firestore';
 import { getAuth, signInAnonymously } from 'firebase/auth';
+import cookInk from './cook-ink.png';
 
 // --- Firebase Configuration ---
 const FIREBASE_CONFIG = {
@@ -119,11 +120,50 @@ const Hi = ({ text, q }) => {
 // --- Components ---
 const Splash = ({ onFinish }) => {
   const [out, setOut] = useState(false);
-  useEffect(() => { const t = setTimeout(() => { setOut(true); setTimeout(onFinish, 300); }, 1400); return () => clearTimeout(t); }, [onFinish]);
+  const done = useRef(onFinish);
+  done.current = onFinish;
+  useEffect(() => {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let next;
+    const t = setTimeout(() => { setOut(true); next = setTimeout(() => done.current(), 400); }, calm ? 900 : 3800);
+    return () => { clearTimeout(t); clearTimeout(next); };
+  }, []);
   return (
-    <div onClick={onFinish} className="app" style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transition: 'opacity .3s', opacity: out ? 0 : 1 }}>
-      <h1 className="serif" style={{ fontSize: 56, fontWeight: 900, margin: 0, lineHeight: 1 }}>המתכונים <span style={{ color: 'var(--acc)' }}>שלי</span></h1>
-      <p className="mute" style={{ marginTop: 12, fontSize: 18 }}>הספר המשפחתי</p>
+    <div onClick={() => done.current()} className="cl-splash" role="img" aria-label="Cook Like a Master" style={{ opacity: out ? 0 : 1 }}>
+      <style>{`
+        .cl-splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#f5ebe6;transition:opacity .4s}
+        .cl-splash svg{width:min(82vw,420px,70vh)}
+        .cl-splash mask path{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0;animation:cl-draw 1s cubic-bezier(.45,.05,.35,1) backwards}
+        .cl-whole{animation:cl-in .4s 2.7s backwards}
+        .cl-name{animation:cl-name .8s 2.6s backwards}
+        @keyframes cl-draw{from{stroke-dashoffset:1.03}}
+        @keyframes cl-in{from{opacity:0}}
+        @keyframes cl-name{from{opacity:0;transform:translateY(16px)}}
+      `}</style>
+      <svg viewBox="420 320 810 980">
+        <defs>
+          <image id="cl-ink" href={cookInk} x="420" y="320" width="810" height="980" />
+          <clipPath id="cl-art"><rect x="420" y="320" width="810" height="870" /></clipPath>
+          <clipPath id="cl-text"><rect x="420" y="1190" width="810" height="110" /></clipPath>
+        </defs>
+        <mask id="cl-pen" maskUnits="userSpaceOnUse" x="420" y="320" width="810" height="980">
+          <path pathLength="1" strokeWidth="36" style={{ animationDelay: '0s', animationDuration: '1.2s' }} d="M1025 468C990 440 940 425 905 448C880 465 850 490 860 505C880 520 905 495 905 460C905 400 850 350 765 348C690 350 630 390 622 455C620 490 650 525 672 520C690 505 675 465 640 450C600 435 540 435 500 470C455 510 450 590 490 630C520 665 570 668 610 662C700 645 760 605 830 605L878 617" />
+          <path pathLength="1" strokeWidth="36" style={{ animationDelay: '0.9s', animationDuration: '0.35s' }} d="M608 615C590 640 610 690 618 740C622 770 618 790 615 803" />
+          <path pathLength="1" strokeWidth="36" style={{ animationDelay: '1.0s', animationDuration: '0.7s' }} d="M895 772C840 795 760 790 690 810C620 830 585 890 590 930C595 975 640 998 680 998L740 1001" />
+          <path pathLength="1" strokeWidth="36" style={{ animationDelay: '1.5s', animationDuration: '0.5s' }} d="M642 1010C700 1030 790 1030 860 1005C940 975 1000 935 1076 931" />
+          <path pathLength="1" strokeWidth="38" style={{ animationDelay: '1.7s', animationDuration: '0.7s' }} d="M636 1030C610 1015 585 1020 588 1032C600 1045 632 1040 634 1060L636 1125C640 1150 660 1158 690 1158L815 1158C845 1158 858 1140 858 1120L860 1055C862 1040 905 1042 908 1028C905 1015 875 1020 862 1030" />
+          <path pathLength="1" strokeWidth="36" style={{ animationDelay: '2.1s', animationDuration: '0.6s' }} d="M730 988C695 970 685 940 705 915C718 900 712 885 708 878C730 895 722 905 728 912C748 890 728 850 745 828C750 862 778 865 768 900C775 915 785 900 788 888C812 925 808 965 770 988" />
+          <path pathLength="1" strokeWidth="34" style={{ animationDelay: '2.4s', animationDuration: '0.4s' }} d="M728 985C712 960 728 945 740 920C740 945 778 955 768 988" />
+          <path pathLength="1" strokeWidth="150" style={{ animationDelay: '1.3s', animationDuration: '0.6s' }} d="M990 480L950 590L905 700L860 805" />
+          <path pathLength="1" strokeWidth="90" style={{ animationDelay: '1.5s', animationDuration: '0.6s' }} d="M1130 415C1105 420 1090 470 1070 500L1000 610L940 730C920 790 880 810 860 800" />
+          <path pathLength="1" strokeWidth="130" style={{ animationDelay: '1.8s', animationDuration: '0.6s' }} d="M845 895C870 850 900 810 960 765L1060 680L1165 590" />
+        </mask>
+        <g clipPath="url(#cl-art)">
+          <use href="#cl-ink" mask="url(#cl-pen)" />
+          <use className="cl-whole" href="#cl-ink" />
+        </g>
+        <g className="cl-name"><use href="#cl-ink" clipPath="url(#cl-text)" /></g>
+      </svg>
     </div>
   );
 };
